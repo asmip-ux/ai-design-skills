@@ -2,14 +2,14 @@
 name: product-design-studio
 description: >-
   End-to-end product design studio: research, creative direction, Figma mockups,
-  responsive website build, screenshot-based visual QA and a safe GitHub
-  handoff. Use when the user says "Product Design Studio" or "studio mode",
-  starts a new website or product, wants to take a brief or a Figma design
-  through to a working site, or asks whether a build is pixel-perfect against
-  Figma. For a single narrow task (one image, one font pairing, one audit) a
+  animated multi-page product websites, screenshot-based visual QA and a safe
+  GitHub handoff. Use when the user says "Product Design Studio" or "studio
+  mode", asks for a website, product website, landing page or animated site for
+  a product or app (including from a Figma link), wants an existing website
+  redesigned or improved, starts a new product, or asks whether a build is pixel-perfect against Figma. For a single narrow task (one image, one font pairing, one audit) a
   dedicated skill is a better fit.
 metadata:
-  version: "0.2.0"
+  version: "0.4.0"
   author: "asmip-ux"
 ---
 
@@ -40,6 +40,19 @@ decisions and permissions.
    principles from references and never copy their artwork, copy or code.
 7. **No invented proof.** No made-up testimonials, client logos, metrics or
    research. Label placeholders as placeholders.
+8. **A website means a product website.** Unless the user asks for one page or a
+   still design, plan 4 to 6 linked pages with purposeful animation and at least
+   one working product demo. Read `references/product-site.md` and
+   `references/motion.md`.
+9. **Words before looks.** For a website, show all the page text and get it
+   approved before designing. Missing content is the main reason a good-looking
+   site does not feel real.
+10. **Review as three people before delivering:** business analyst (are steps,
+    pages or answers missing?), designer (does it follow the product's own
+    colours, type and shapes?) and client (would I publish this today?). Fix
+    what you can and report the rest.
+11. **Never skip a phase silently.** If research, directions or a check is left
+   out, say so before building and again in the final report.
 
 ## Start of every engagement
 
@@ -50,6 +63,8 @@ decisions and permissions.
    | Mode | When | Phases |
    | --- | --- | --- |
    | New product | No design exists yet | 0 to 6 |
+   | Product website | A site for a product or app, with or without app screens | 0, 1, 2, 4, 5 (3 if asked) |
+   | Website redesign | A website already exists | Follow `references/redesign.md` |
    | Extend existing | New screens for a live product or Figma file | 0, 1 (light), 3 to 6 |
    | Build from design | Design is already approved | 0 (light), 4 to 6 |
    | QA only | Build and design both exist | 5 |
@@ -59,7 +74,12 @@ decisions and permissions.
    `docs/decision-log.md` if they exist. If there is no folder yet, create one
    with `scripts/init_project.py` (it never overwrites).
 
-Match effort to the request. A headline fix does not need research.
+Match effort to the request. A headline fix does not need research. A product
+website does: collect references, show three directions with the page plan and
+motion level, and wait for the choice. App screens in Figma describe the app.
+They are not a website design, so the website still needs its own direction.
+Start that direction from the app's own colours, type and shapes unless the user
+asks for a different look.
 
 Scripts live in this skill's own `scripts/` folder (`${CLAUDE_SKILL_DIR}/scripts`
 in Claude Code). Stay in the project folder and call them by their full path, so
@@ -84,10 +104,21 @@ If the user wants to skip a gate, say what risk that adds, then do as they ask
 and note it in the decision log. Gates never replace the permission needed to
 overwrite, delete or publish.
 
+## Before you say a website is finished
+
+Run `scripts/check_site.py <site folder>` and put this in the report, with an
+honest yes or no for each line:
+
+- Pages built, and each reachable from the menu on desktop and phone
+- Animation seen working, and calm for visitors who prefer reduced motion
+- At least one product demo that responds to scrolling or clicking
+- Screenshots at 1440 and 390 looked at, page by page
+- Research and direction choice done, or skipped and why
+
 ## Work with specialist skills
 
-If another installed skill goes deeper on one step (intake, research, font
-pairing, information architecture, Figma, front-end build, accessibility, QA or
+If another installed skill goes deeper on one step (intake, research, animation,
+font pairing, information architecture, Figma, front-end build, accessibility, QA or
 handoff), use it for that step. When there is none, follow this skill's own
 reference file. Either way this skill keeps charge of the gates, the evidence
 rules and the project files.

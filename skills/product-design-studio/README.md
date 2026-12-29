@@ -29,17 +29,31 @@ what is missing when it starts.
 
 Say "Use the Product Design Studio" and describe the job. Examples:
 
+- "Use the Product Design Studio. Make an animated product website for this app."
+  (paste the Figma link)
 - "Use the Product Design Studio. New website for a physiotherapy clinic. Here is
   the client's brief."
+- "Use the Product Design Studio. Redesign this website: (link). Keep our
+  logo and colours."
 - "Studio mode: add an invoices screen to this Figma file. Reuse our
   components." (paste the link)
 - "Studio mode: build this approved Figma page as a website." (paste the link)
 - "Studio mode: check this build against Figma." (link to both)
 
+## Get the best result
+
+Copy this and fill in the blanks:
+
+> Use the Product Design Studio. Make a product website for **[app or product]**.
+> Figma: **[link]**. Audience: **[who]**. Main action: **[download, sign up,
+> book]**. Pages: **[home, features, how it works, pricing, about, contact]**.
+> Motion: **[calm, product or showcase]**. Look: **[light or dark, two sites you
+> like]**. Show me three directions before building.
+
 ## What you will be asked to approve
 
 1. The brief
-2. One of three visual directions
+2. One of three visual directions, with the page plan and motion level
 3. The design, before it is built
 4. The QA result
 5. Any push to GitHub or anything made public
