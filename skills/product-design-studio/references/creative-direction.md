@@ -9,11 +9,14 @@ Directions must differ in structure and idea, not only in colour. For each:
 - Type pairing and why
 - Colour strategy, with contrast checked
 - Imagery and icon approach
-- Motion approach (including "almost none")
+- Motion storyboard: what happens on arrival, on scroll and on click, and the
+  one signature moment (see `motion.md`)
+- For websites: the page plan (see `product-site.md`)
 - Why it suits this audience, and its main risk
 
 Then recommend one and say why. Show a rough hero or key screen for each when
-tools allow, using real content.
+tools allow, using real content. Describe the motion in plain words, or show it
+as a small working preview.
 
 ## Do not repeat yourself across projects
 

@@ -46,6 +46,20 @@ scripts folder and run them from the project folder.
 8. **Also check** hover and focus states, console errors, sideways scroll,
    keyboard use and long or missing content.
 
+## Website check
+
+Run this before the screenshot comparison, and always for websites:
+
+```
+python scripts/check_site.py site --min-pages 4 --report qa/site-check.json
+```
+
+It opens every page at 1440 and 390 and fails on broken links or images,
+sideways scroll, a missing phone menu, pages that cannot be reached, motion that
+never runs or content that stays hidden. Use `--min-pages 1` or `--no-motion`
+only when the user asked for that. A PASS says the basics work. It does not say
+the design is good, so look at every page yourself and watch the motion.
+
 ## Report
 
 Write `qa/qa-report.md` from the template. One status per page and width:

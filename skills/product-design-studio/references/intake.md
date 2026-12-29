@@ -8,7 +8,9 @@ and existing project documents do not already answer. Ask in one short batch.
 1. Business, domain and what the company sells
 2. Primary audience and the one action the page or product must drive
 3. What exists: Figma files, live site, brand guide, component library, code
-4. Screens or pages in scope, and target widths (default: 1440 and 390)
+4. Pages in scope (websites default to 4 to 6, see `product-site.md`), motion
+   level (see `motion.md`), target widths (default: 1440 and 390) and two or
+   three sites the user admires
 5. Real content available, and who writes what is missing
 6. Technical limits: platform, CMS, hosting, required stack
 7. Deadline and what "good" looks like to the client
