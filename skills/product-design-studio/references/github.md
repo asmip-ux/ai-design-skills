@@ -1,4 +1,7 @@
-# Phase 6: GitHub repository and handoff
+# Phase 6: Handoff and GitHub
+
+Handoff always means giving the user the finished files and notes. GitHub is
+optional: use this part only when the user wants the work kept there.
 
 ## Project layout
 

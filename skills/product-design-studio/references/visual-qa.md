@@ -60,6 +60,14 @@ never runs or content that stays hidden. Use `--min-pages 1` or `--no-motion`
 only when the user asked for that. A PASS says the basics work. It does not say
 the design is good, so look at every page yourself and watch the motion.
 
+The check reads HTML files and recognises motion from the studio motion kit.
+
+- For a framework app (React, Next.js, Astro), point it at the static export or
+  build folder. If there is none, mark this check NOT RUN and use the screenshot
+  steps on the running app.
+- If the site animates with another library, add `--no-motion` and confirm the
+  motion and reduced motion by watching the pages. Say that this was by eye.
+
 ## Report
 
 Write `qa/qa-report.md` from the template. One status per page and width:

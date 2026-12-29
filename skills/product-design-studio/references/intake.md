@@ -5,6 +5,8 @@ and existing project documents do not already answer. Ask in one short batch.
 
 ## What you need
 
+Skip anything the starting point already answers (see `starting-points.md`).
+
 1. Business, domain and what the company sells
 2. Primary audience and the one action the page or product must drive
 3. What exists: Figma files, live site, brand guide, component library, code
