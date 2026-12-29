@@ -9,6 +9,11 @@ import json
 import sys
 from pathlib import Path
 
+# Never crash on a console that cannot print some characters (common on Windows).
+for _stream in (sys.stdout, sys.stderr):
+    if hasattr(_stream, "reconfigure"):
+        _stream.reconfigure(errors="replace")
+
 try:
     from PIL import Image, ImageChops, ImageDraw
 except ImportError:
@@ -67,7 +72,15 @@ def main():
     ap.add_argument("--min-pixels", type=int, default=4, help="differing pixels needed to flag a block")
     args = ap.parse_args()
 
-    ref, act = load(args.reference), load(args.actual)
+    for path in (args.reference, args.actual):
+        if not Path(path).is_file():
+            print(f"CANNOT COMPARE: there is no image at {path}")
+            sys.exit(2)
+    try:
+        ref, act = load(args.reference), load(args.actual)
+    except OSError:
+        print("CANNOT COMPARE: one of the files is not a readable image")
+        sys.exit(2)
     if ref.width != act.width:
         print(f"CANNOT COMPARE: reference is {ref.width}px wide, build is {act.width}px wide")
         sys.exit(2)

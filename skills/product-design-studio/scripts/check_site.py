@@ -12,6 +12,11 @@ import sys
 from pathlib import Path
 from urllib.parse import unquote, urlsplit
 
+# Never crash on a console that cannot print some characters (common on Windows).
+for _stream in (sys.stdout, sys.stderr):
+    if hasattr(_stream, "reconfigure"):
+        _stream.reconfigure(errors="replace")
+
 STATE_JS = """
 () => {
   const items = [...document.querySelectorAll('[data-reveal],[data-split] .word,[data-stagger] > *')];
@@ -62,7 +67,8 @@ def main():
     args = ap.parse_args()
 
     site = Path(args.folder).resolve()
-    pages = sorted(site.rglob("*.html"))
+    pages = sorted(p for p in site.rglob("*.html")
+                   if "node_modules" not in p.relative_to(site).parts)
     if not pages or not (site / "index.html").exists():
         sys.exit("FAIL: no index.html in " + str(site))
     try:
@@ -73,7 +79,10 @@ def main():
     fails, warns, info = [], [], {}
     linked = {}
     with sync_playwright() as p:
-        browser = p.chromium.launch()
+        try:
+            browser = p.chromium.launch()
+        except Exception:
+            sys.exit("NOT VERIFIED: the screenshot browser did not start. Try: playwright install chromium")
         for path in pages:
             name = path.relative_to(site).as_posix()
             for width in (1440, 390):

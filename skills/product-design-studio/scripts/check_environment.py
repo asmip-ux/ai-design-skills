@@ -4,6 +4,11 @@ import shutil
 import subprocess
 import sys
 
+# Never crash on a console that cannot print some characters (common on Windows).
+for _stream in (sys.stdout, sys.stderr):
+    if hasattr(_stream, "reconfigure"):
+        _stream.reconfigure(errors="replace")
+
 
 def version(cmd):
     path = shutil.which(cmd)

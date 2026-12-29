@@ -9,6 +9,11 @@ import json
 import sys
 from pathlib import Path
 
+# Never crash on a console that cannot print some characters (common on Windows).
+for _stream in (sys.stdout, sys.stderr):
+    if hasattr(_stream, "reconfigure"):
+        _stream.reconfigure(errors="replace")
+
 STYLE_JS = """
 () => [...document.querySelectorAll('h1,h2,h3,h4,p,a,button,input,label,[data-qa]')]
   .filter(e => e.getClientRects().length)
@@ -41,7 +46,7 @@ async () => {
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--url", required=True, help="http(s) or file URL")
+    ap.add_argument("--url", required=True, help="web address, or the path of a local HTML file")
     ap.add_argument("--name", required=True, help="page name used in file names")
     ap.add_argument("--widths", type=int, nargs="+", default=[1440, 390])
     ap.add_argument("--height", type=int, default=900, help="window height used for layout")
@@ -49,6 +54,14 @@ def main():
     ap.add_argument("--out", default="qa/actual")
     ap.add_argument("--overwrite", action="store_true", help="replace earlier captures")
     args = ap.parse_args()
+    if "://" not in args.url:
+        local = Path(args.url).expanduser()
+        if local.is_file():
+            args.url = local.resolve().as_uri()
+        elif local.suffix in (".html", ".htm"):
+            sys.exit(f"NOT VERIFIED: there is no file at {args.url}")
+        else:
+            args.url = "http://" + args.url
 
     out = Path(args.out)
     targets = [out / f"{args.name}-{w}.png" for w in args.widths]
@@ -62,14 +75,20 @@ def main():
 
     out.mkdir(parents=True, exist_ok=True)
     with sync_playwright() as p:
-        browser = p.chromium.launch()
+        try:
+            browser = p.chromium.launch()
+        except Exception:
+            sys.exit("NOT VERIFIED: the screenshot browser did not start. Try: playwright install chromium")
         for width, target in zip(args.widths, targets):
             page = browser.new_page(viewport={"width": width, "height": args.height},
                                     device_scale_factor=1, reduced_motion="reduce")
             errors = []
             page.on("console", lambda m, e=errors: e.append(m.text) if m.type == "error" else None)
             page.on("pageerror", lambda exc, e=errors: e.append(str(exc)))
-            response = page.goto(args.url, wait_until="load", timeout=60000)
+            try:
+                response = page.goto(args.url, wait_until="load", timeout=60000)
+            except Exception:
+                sys.exit(f"NOT VERIFIED: could not open {args.url}. Is the address right and the site running?")
             if response is not None and response.status >= 400:
                 sys.exit(f"The page answered with status {response.status}. Nothing captured for {width}.")
             page.evaluate(SCROLL_JS)

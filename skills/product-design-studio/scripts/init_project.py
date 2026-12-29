@@ -7,6 +7,11 @@ import re
 import sys
 from pathlib import Path
 
+# Never crash on a console that cannot print some characters (common on Windows).
+for _stream in (sys.stdout, sys.stderr):
+    if hasattr(_stream, "reconfigure"):
+        _stream.reconfigure(errors="replace")
+
 TEMPLATES = Path(__file__).resolve().parent.parent / "assets" / "templates"
 FOLDERS = ["brief", "research", "design", "site", "qa/reference", "qa/actual", "qa/diff", "docs"]
 FILES = {
