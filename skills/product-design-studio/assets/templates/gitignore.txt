@@ -1,0 +1,22 @@
+# Secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Dependencies and builds
+node_modules/
+dist/
+.next/
+.astro/
+__pycache__/
+
+# QA images are large and can hold client designs
+qa/actual/
+qa/diff/
+qa/reference/
+
+# System files
+.DS_Store
+Thumbs.db
