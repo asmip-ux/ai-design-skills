@@ -7,7 +7,9 @@
 | Type | | | |
 | Colour | | | |
 | Imagery and icons | | | |
-| Motion | | | |
+| Motion: arrival, scroll, click | | | |
+| Signature moment | | | |
+| Page plan | | | |
 | Why it fits | | | |
 | Main risk | | | |
 
