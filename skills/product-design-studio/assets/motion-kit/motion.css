@@ -1,0 +1,64 @@
+/* Motion kit styles. Set the project's own colours and layout separately. */
+:root { --ease-out: cubic-bezier(.22, 1, .36, 1); --dur: 700ms; }
+
+/* Smooth change between pages where the browser supports it */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition { navigation: auto; }
+}
+
+/* Entrances. translate and scale are used so hover transforms keep working. */
+.motion-on [data-reveal] {
+  opacity: 0; translate: 0 28px;
+  transition: opacity var(--dur) var(--ease-out) var(--d, 0ms),
+              translate var(--dur) var(--ease-out) var(--d, 0ms),
+              scale var(--dur) var(--ease-out) var(--d, 0ms),
+              transform 200ms var(--ease-out), box-shadow 200ms var(--ease-out);
+}
+.motion-on [data-reveal="left"] { translate: -40px 0; }
+.motion-on [data-reveal="right"] { translate: 40px 0; }
+.motion-on [data-reveal="scale"] { translate: 0; scale: .92; }
+.motion-on [data-reveal="fade"] { translate: 0; }
+.motion-on [data-reveal].is-in { opacity: 1; translate: 0; scale: 1; }
+
+.motion-on [data-split] .word {
+  display: inline-block; opacity: 0; translate: 0 .5em;
+  transition: opacity 600ms var(--ease-out), translate 600ms var(--ease-out);
+  transition-delay: calc(var(--i) * 70ms);
+}
+.motion-on [data-split].is-in .word { opacity: 1; translate: 0; }
+
+/* Scroll story: the media stays in place while the steps scroll past */
+[data-story] { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: start; }
+.story-media { position: sticky; top: 10vh; height: 80vh; display: grid; place-items: center; }
+.story-media > * { grid-area: 1 / 1; }
+[data-story-screen] { max-height: 80vh; width: auto; max-width: 100%; opacity: 0; scale: .96; transition: opacity 450ms var(--ease-out), scale 450ms var(--ease-out); }
+[data-story-screen].is-active { opacity: 1; scale: 1; }
+[data-story-step] { min-height: 80vh; display: flex; flex-direction: column; justify-content: center; }
+.motion-on [data-story-step] { opacity: .5; transition: opacity 300ms; }
+.motion-on [data-story-step].is-active { opacity: 1; }
+@media (max-width: 800px) {
+  [data-story] { display: block; }
+  .story-media { top: var(--header-h, 0px); height: 52vh; z-index: 1; background: var(--story-bg, Canvas); }
+  [data-story-screen] { max-height: 48vh; }
+  [data-story-step] { min-height: 60vh; }
+}
+
+/* Before and after */
+[data-compare] { position: relative; overflow: hidden; }
+[data-compare] img { display: block; width: 100%; height: 100%; object-fit: cover; }
+[data-compare] .compare-after { position: absolute; inset: 0; clip-path: inset(0 0 0 var(--pos, 50%)); }
+[data-compare] input[type="range"] { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: ew-resize; }
+[data-compare]::after { content: ""; position: absolute; top: 0; bottom: 0; left: var(--pos, 50%); width: 3px; margin-left: -1.5px; background: #fff; box-shadow: 0 0 8px rgb(0 0 0 / .4); pointer-events: none; }
+[data-compare]:focus-within { outline: 3px solid currentColor; outline-offset: 3px; }
+
+/* Endless strip */
+[data-marquee] { overflow: hidden; }
+.marquee-track { display: flex; flex-wrap: wrap; gap: 24px; }
+[data-marquee].is-running .marquee-track { flex-wrap: nowrap; width: max-content; animation: marquee var(--marquee-time, 30s) linear infinite; }
+[data-marquee].is-running .marquee-track > * { flex: none; }
+[data-marquee].is-paused .marquee-track, [data-marquee] .marquee-track:hover, [data-marquee] .marquee-track:focus-within { animation-play-state: paused; }
+@keyframes marquee { to { translate: calc(-50% - 12px) 0; } }
+
+@media (prefers-reduced-motion: reduce) {
+  [data-story-screen], [data-story-step] { transition: none; }
+}
