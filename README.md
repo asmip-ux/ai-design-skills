@@ -7,7 +7,7 @@ A skill is a folder of instructions that teaches Claude one way of working.
 
 | Skill | Version | What it does | Get it |
 | --- | --- | --- | --- |
-| [Product Design Studio](skills/product-design-studio) | 0.4.0 | Takes a brief, a Figma app design or an existing website to an animated, multi-page product website with screenshot-based QA | [Download](https://github.com/asmip-ux/ai-design-skills/raw/main/downloads/product-design-studio.skill) |
+| [Product Design Studio](skills/product-design-studio) | 0.5.0 | Takes an idea, your content, a Figma design or an existing website to an animated, multi-page product website with screenshot-based QA | [Download ZIP](https://github.com/asmip-ux/ai-design-skills/raw/main/downloads/product-design-studio.zip) |
 
 ## What Product Design Studio does
 
@@ -24,21 +24,27 @@ A skill is a folder of instructions that teaches Claude one way of working.
 
 ## Install
 
-**Claude app:** download the `.skill` file, open Customize, then Skills, and
-upload it. Code execution must be enabled.
+**Claude app (web or desktop):** download the ZIP and do not unzip it. Turn on
+code execution under Settings, then Capabilities. Then upload the file using the
+layout you see:
 
-**Claude Code:** download the file, unzip it and move the folder into
-`.claude/skills` inside your user folder.
+- **Plugins**, then **Add**, then **Upload plugin**
+- **Customize**, then **Skills**, then **+**, **Create skill**, **Upload a skill**
 
-Then say, for example: "Use the Product Design Studio. Make an animated
-product website for this app." and paste the Figma link.
+**Claude Code:** unzip the file and move the folder into `.claude/skills` inside
+your user folder.
+
+Then say "Use the Product Design Studio" and what you have: an idea, your
+content, a Figma link or an old website. The [user
+guide](skills/product-design-studio/README.md) has a line to copy for each.
 
 ## Status
 
-Early version (below 1.0). The scripts and the motion kit have been tested on
-Linux in Chromium with small test pages. Version 0.4.0, including the redesign
-mode, has not yet been run through a full project, or tested on Windows, Safari
-or Firefox. Figma and other connectors are yours to set up.
+Early version (below 1.0). The scripts have been tested on Linux in Chromium,
+including missing files and pages. Version 0.5.0 has not yet been tried by a new
+user or run through a full redesign project, and is not tested on a real Windows
+or Mac computer, or on Safari or Firefox. Figma and other connectors are yours to
+set up.
 
 ## Privacy
 
