@@ -6,15 +6,21 @@ You do not need to write code.
 
 **Claude app (web or desktop)**
 
-1. Download `downloads/product-design-studio.skill` from the repository.
-2. Open Customize, then Skills, and upload the file. If the picker only accepts
-   ZIP files, rename a copy to end in `.zip`.
-3. Switch the skill on. Code execution must be enabled. If you cannot find
-   these options, ask your Claude admin.
+1. Download `downloads/product-design-studio.zip` from the repository. Do not
+   unzip it.
+2. Turn on code execution: Settings, then Capabilities. On a team account an
+   admin may need to do this.
+3. Upload the file. Claude has two layouts, so use the one you see:
+   - **Plugins** in the sidebar, then **Add**, then **Upload plugin**
+   - **Customize**, then **Skills**, then **+**, **Create skill**, **Upload a
+     skill**
+4. Check that the skill is switched on. Set it up on the web or desktop app.
+
+If there is no upload option, ask your Claude admin.
 
 **Claude Code (including inside Cursor)**
 
-1. Download the same file and unzip it.
+1. Download the same ZIP file and unzip it.
 2. Move the `product-design-studio` folder into `.claude/skills` inside
    your user folder.
 3. Restart Claude Code.
@@ -25,20 +31,23 @@ Each person connects their own: Figma and Mobbin in Claude's connector settings,
 and GitHub if you want Claude to work with repositories. The studio tells you
 what is missing when it starts.
 
-## Start a project
+## Pick your starting line
 
-Say "Use the Product Design Studio" and describe the job. Examples:
+Copy the line that matches what you have.
 
-- "Use the Product Design Studio. Make an animated product website for this app."
-  (paste the Figma link)
-- "Use the Product Design Studio. New website for a physiotherapy clinic. Here is
-  the client's brief."
-- "Use the Product Design Studio. Redesign this website: (link). Keep our
-  logo and colours."
-- "Studio mode: add an invoices screen to this Figma file. Reuse our
-  components." (paste the link)
-- "Studio mode: build this approved Figma page as a website." (paste the link)
-- "Studio mode: check this build against Figma." (link to both)
+| You have | Say |
+| --- | --- |
+| Only an idea | "Use the Product Design Studio. I have an idea for [product] for [people]. Make a website." |
+| Content, no design | "Use the Product Design Studio. Here is my content. Make a website from it." (attach it) |
+| Figma app screens | "Use the Product Design Studio. Here is my app in Figma: [link]. Make its website." |
+| Figma website design | "Use the Product Design Studio. Build this Figma design as a website: [link]" |
+| Figma and content | "Use the Product Design Studio. Use this Figma file [link] and this content to make the website." |
+| An old website | "Use the Product Design Studio. Redesign this website: [link]" |
+| A build to check | "Use the Product Design Studio. Check this website against this Figma design: [links]" |
+| More app screens | "Use the Product Design Studio. Add [screen] to this Figma file: [link]" |
+
+You do not need everything ready. The studio marks its guesses so you can fix
+them.
 
 ## Get the best result
 
@@ -54,9 +63,10 @@ Copy this and fill in the blanks:
 
 1. The brief
 2. One of three visual directions, with the page plan and motion level
-3. The design, before it is built
-4. The QA result
-5. Any push to GitHub or anything made public
+3. For websites, all the page text
+4. The design, before it is built
+5. The QA result
+6. Any push to GitHub or anything made public
 
 ## Good habits
 
